@@ -37,12 +37,6 @@
         "repo": "anthropics/skills"
       }
     },
-    "pytholic-skills": {
-      "source": {
-        "source": "github",
-        "repo": "pytholic/claude-skills"
-      }
-    },
     "addy-agent-skills": {
       "source": {
         "source": "github",
