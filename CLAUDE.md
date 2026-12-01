@@ -145,17 +145,14 @@ Single source of truth for the four-view rule, which both gates CPC blending
 
 ## 9. HAC — Human-Agent Context (.hac/ directory)
 
-Projects may have a `.hac/` directory: a committed, shared context layer that answers "where were we?" across sessions. This is the protocol for using it. Templates and bootstrapping live in the `hac-init` skill. Skip HAC for trivial fixes, formatting, single-file edits, or anything finished in one short session.
+Projects may have a `.hac/` directory: a shared context layer in git. Use the `hac-init` skill for all HAC work. It has the formats, templates, and workflows. Skip HAC for trivial fixes, format changes, single-file edits, or work that ends in one short session.
 
-- **Bootstrapping:** when I ask to set up HAC, or multi-session work starts in a project without `.hac/`, use `hac-init`. Offer to migrate existing plan files (`.claude/*.md`, `TODO.md`) into `.hac/tasks/`.
-- **Session start (multi-session tasks):** read the `.hac/status.md` overview table, then the relevant task file and its session log.
-- **New non-trivial work:** before starting, create `.hac/tasks/<task-name>.md` from the `hac-init` template. Add a row to `status.md` (P0 → P1 → P2; within a priority, Active before Blocked before Parked) and to the `README.md` master index (newest-first by completion date).
-- **Task files are forward-looking.** Never create one for work that is already complete. A finished task with no task file gets a `status.md` → `README.md` row and nothing else; that is the correct state, not a gap to fill.
-- **During work:** update task checklists as steps complete, record discoveries in Notes/Findings, and append to the session log at the end of a work block.
-- **Parked ideas:** add out-of-scope ideas to the Parked Ideas table in `status.md`, newest-first, with one line of context. No task file.
-- **Decisions:** append strategic or architectural choices to `.hac/decisions.md` as Context / Choice / Why / Rejected, and add a row to its quick-reference table and to `README.md`'s decisions table. Decisions are append-only.
-- **Status:** 🟢 Active, 🔴 Blocked, 🔵 Parked, ⚪ Done. Transition rules and priority levels are defined once, in each project's `status.md`.
-- **Wrap-up:** set the status to ⚪ with the date and move the row to `README.md`'s master index (`—` in `File` if no task file exists). If a task file exists, set its status field and append a final session-log entry.
+- **Session start:** read `.hac/tasks.md`, then the task file of your task. Search `.hac/log/` only when you need history.
+- **New non-trivial work:** before you start, add a task line to `.hac/tasks.md`. For multi-step work, also create a task file in `.hac/tasks/`. Never open a task for work that is already done.
+- **During work:** update the task file (plan, findings, dead ends, session log). Out-of-scope ideas become 🔵 task lines, with no task file.
+- **Decisions:** append to `.hac/decisions.md` (Context / Choice / Why / Rejected) and its quick-reference table. It is append-only.
+- **Before the PR opens:** close the task. Append a record to `.hac/log/YYYY-MM.md` (month of the close date), remove the task line, and delete the task file. Never leave a task open after its last PR.
+- **Old layout** (`status.md`, master index in `README.md`): offer to migrate with `hac-init`.
 
 ## 10. Feedback rules (mined from my own corrections)
 
