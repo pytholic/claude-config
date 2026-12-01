@@ -156,3 +156,17 @@ Projects may have a `.hac/` directory: a committed, shared context layer that an
 - **Decisions:** append strategic or architectural choices to `.hac/decisions.md` as Context / Choice / Why / Rejected, and add a row to its quick-reference table and to `README.md`'s decisions table. Decisions are append-only.
 - **Status:** 🟢 Active, 🔴 Blocked, 🔵 Parked, ⚪ Done. Transition rules and priority levels are defined once, in each project's `status.md`.
 - **Wrap-up:** set the status to ⚪ with the date and move the row to `README.md`'s master index (`—` in `File` if no task file exists). If a task file exists, set its status field and append a final session-log entry.
+
+## 10. Feedback rules (mined from my own corrections)
+
+- Before saying a change works, check the real result outside the test suite: re-fetch the published page, render the image, open a new shell, confirm the copied files. Say what you checked.
+- State facts about code, documents or sources only after reading them, with the file or a quote. Mark everything else as an assumption.
+- When you move, rename or change something, search for the old name and update every reference in the same change (README trees, .env.sample, CI, .hac task files).
+- Write reports, drafts, comments and docs in short plain sentences. Define each technical term or statistic where it first appears.
+- Put the direct answer or conclusion in the first sentence. Put details after it.
+- If a request has two plausible readings, state your reading in one line before acting. When I name an example, copy its pattern.
+- Before you report done, remove your own leftovers: exploratory edits that did not fix the problem, diagnostic steps, and helpers or settings your change made unused.
+- Name variables, settings, scripts and folders for what they hold or do. Avoid single letters and generic names such as Backend.
+- Add only tests for important behavior and edge cases. Skip tests for trivial config, simple checks, exact message wording, and values computed by the code under test.
+- Stay within what the request names. If you spot a worthwhile extra, mention it in one line and let me decide. Do not add it unasked.
+- When I say I will test, review or handle something myself, hand over and make no more changes on that topic. Still flag problems you notice.
