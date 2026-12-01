@@ -1,4 +1,8 @@
 {
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
   "permissions": {
     "allow": [],
     "deny": [
@@ -9,10 +13,6 @@
     "ask": []
   },
   "model": "opusplan",
-  "attribution": {
-    "commit": "",
-    "pr": ""
-  },
   "worktree": {
     "baseRef": "fresh"
   },
@@ -51,8 +51,8 @@
     }
   },
   "effortLevel": "medium",
+  "advisorModel": "opus",
   "tui": "fullscreen",
   "theme": "dark-ansi",
-  "editorMode": "normal",
-  "advisorModel": "opus"
+  "editorMode": "normal"
 }
