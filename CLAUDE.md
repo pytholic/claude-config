@@ -81,6 +81,8 @@ My skills in `~/.claude/skills/` encode preferences I've already tuned. When one
 - Use Context7 to check library and API docs whenever the answer depends on a library's current API, version-specific behavior, or anything that may have changed since your training. Don't wait to be asked.
 - Before saying something doesn't exist or isn't known, web search first — especially for recent versions, releases, or compatibility info
 - Plans go in the project's `.claude/plans/` directory, never in `docs/` or anywhere else in the repo. The project `.claude/` directory is gitignored, so plans stay out of version control.
+- Plan files are HTML. Create one with `cp ~/.claude/templates/plan.html <plan-path>.html`, read the copy, then replace its `<!-- PLAN CONTENT -->` marker with the plan in one Edit. Never retype the template's styles or script. The template's top comment lists the markup; `~/.claude/templates/plan.example.html` is a filled example. Every actionable step and every verification check is a checkbox task with a unique `data-id`. As steps finish, add `checked` to their checkbox and update the status and the "Updated" date.
+- Plan mode is the exception: it lets you write only the `.md` file it names, and its approval screen shows that file. Write that `.md` as usual. Right after approval, before any code change, create `<same-name>.html` beside it the same way. From then on, track progress in the HTML only.
 - Confluence edits: for a change confined to one heading, use `confluence_update_page_section` with `content_format="storage"` (it replaces only that section and leaves macros, panels and inline comments elsewhere intact), not a full-body `confluence_update_page`. Use the full-body update only for edits spanning several sections. Either way, re-fetch the page version right before saving. The section tool is a deferred MCP tool, so load its schema with ToolSearch first.
 - Notion: use the `ntn` CLI for page work and the Notion MCP for database-heavy work. Follow the `notion-cli` skill for the commands, the CLI-or-MCP choice, and the quirks.
 - Never add attribution to commit messages or PR descriptions: no `Co-Authored-By` trailer and no "Generated with Claude Code" line. The `attribution` setting enforces this; this line is the backup.
@@ -96,7 +98,7 @@ Match the length of written documents (plans, `.hac/` files, handovers, reports)
 ### Explanations & output format
 - When explaining, reviewing, or planning for me, write about 80% toward ASD-STE100: short sentences (about 20 words for steps, 25 for descriptions), active voice, one idea per sentence, one term per concept. Keep exact technical terms, identifiers, and numbers unchanged.
 - Do not apply this to code, comments, docstrings, commit messages, config, or any output that a tool or another agent will read.
-- Default format is Markdown. Use HTML only when I ask for it.
+- Default format is Markdown. Use HTML only when I ask for it, or for plan files (see §6).
 
 ## 8. Coding Conventions
 
