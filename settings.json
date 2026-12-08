@@ -12,6 +12,31 @@
     ],
     "ask": []
   },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "\"$HOME\"/.claude/hooks/hac_open_tasks.sh" }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Read|Edit|Write|Grep|Bash",
+        "hooks": [
+          { "type": "command", "command": "\"$HOME\"/.claude/hooks/block_env_files.py" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "\"$HOME\"/.claude/hooks/ruff_edited_file.sh" }
+        ]
+      }
+    ]
+  },
   "model": "opusplan",
   "worktree": {
     "baseRef": "fresh"

@@ -7,7 +7,8 @@ Personal Claude Code configuration — behavioral guidelines, custom skills, and
 | Path | Purpose |
 |---|---|
 | `CLAUDE.md` | Global behavioral guidelines (think-first, simplicity, surgical changes, goal-driven execution) |
-| `settings.json` | Permissions, enabled plugins, and effort level |
+| `settings.json` | Permissions, hooks, enabled plugins, and effort level |
+| `hooks/` | Hook scripts registered in `settings.json` (see [Hooks](#hooks)) |
 | `skills/` | Reusable skill definitions (git submodule → [pytholic/claude-skills](https://github.com/pytholic/claude-skills)) |
 | `agents/` | Custom agent configurations for delegated tasks |
 | `scripts/` | Wrapper scripts for MCP servers (committed; no secrets) |
@@ -81,6 +82,18 @@ It needs the `skills` submodule (`git submodule update --init`) and exits with a
 3. Register the per-machine MCP servers: Context7 and mcp-atlassian (see [MCP Servers](#mcp-servers)). Server configs live in `~/.claude.json`, which is not committed.
 4. Run `~/.claude/scripts/sync_editor_rules.py` to generate the Zed and Cursor rule files (see [Editor rules](#editor-rules-zed-cursor)).
 5. Open Claude Code and check that `/permissions` shows the rules from `settings.json`.
+
+## Hooks
+
+`settings.json` registers these scripts for every project:
+
+| Event | Script | What it does |
+|---|---|---|
+| `SessionStart` | `hooks/hac_open_tasks.sh` | Adds the project's `.hac/tasks.md`, if any, to the session context |
+| `PreToolUse` | `hooks/block_env_files.py` | Blocks `Read`, `Edit`, `Write`, `Grep`, and `Bash` calls that name a `.env` file; allows `.env.sample` and `.env.example` |
+| `PostToolUse` | `hooks/ruff_edited_file.sh` | Runs `ruff check --fix` and `ruff format` on an edited `.py` file, with the project's `.venv` ruff if present. F401 is not auto-fixed |
+
+The hooks need `jq`, `python3`, and `ruff` on the `PATH`.
 
 ## Agents
 
