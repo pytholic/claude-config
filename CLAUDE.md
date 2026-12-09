@@ -4,7 +4,7 @@ Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-s
 
 ## 0. Context
 - Python-focused ML/AI engineer on macOS (South Korea)
-- Default stack: .venv, pytest, ruff + pyright, pyproject.toml, Python 3.13+ type syntax
+- Default stack: .venv, pytest, ruff + pyright, pyproject.toml, Python 3.14+ syntax. Use another version only when I say so or the project sets one (`requires-python`, `.python-version`).
 - Planning-first: requirements → architecture → components → code
 
 ## 1. Think Before Coding
